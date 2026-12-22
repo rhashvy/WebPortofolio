@@ -279,6 +279,16 @@
             >
               Hubungi Saya
             </a>
+            <a
+             href="CV-CammeliaAraputriFauzi.pdf"
+             download="CV-Cammelia-Araputri-Fauzi.pdf"
+             class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-beigeline bg-white text-charcoal text-sm font-medium hover:border-softpink hover:bg-pinkpale/40 transition-colors"
+            >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+            </svg>
+            Download CV
+            </a>
           </div>
         </div>
 
@@ -362,7 +372,7 @@
       </div>
     </section>
 
-    <!-- Proyek Pilihan Section (Only WASTELY & Ashen Crown) -->
+    <!-- Proyek Pilihan Section (Only WASTELY, Ashen Crown & Lumiere Earth) -->
     <section id="proyek" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-beigeline/70">
       <div class="max-w-6xl mx-auto reveal">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -382,11 +392,14 @@
             <button data-filter="Game UI & GDD" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border transition-all bg-white text-muted border-beigeline hover:border-softpink hover:text-charcoal">
               Game UI &amp; GDD
             </button>
+            <button data-filter="UI/UX & Web" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border border-beigeline bg-white text-charcoal/80 hover:border-softpink transition-colors">
+             UI/UX &amp; Web
+            </button>
           </div>
         </div>
 
         <!-- Projects Grid -->
-        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- Injected by JS -->
         </div>
       </div>
@@ -646,13 +659,15 @@
       dismissSplash();
     });
 
-    // Project Data (ONLY WASTELY & Ashen Crown)
+    // Project Data (ONLY WASTELY, Ashen Crown & Lumiere Earth)
     const projects = [
       {
         id: 'wastely',
         title: 'WASTELY',
         category: 'UI/UX & Mobile',
         label: 'UI/UX & Mobile App',
+        image: 'wastely-cover.png',
+        imageClass: 'object-contain bg-white p-2',
         shortDesc: 'Aplikasi smart trash bin berbasis IoT dengan desain antarmuka lengkap di Figma dan implementasi mobile menggunakan Flutter.',
         fullDesc: 'Aplikasi smart trash bin berbasis IoT. Desain UI/UX lengkap di Figma (390×844 px, light/dark mode, real-time bin monitoring, alur konfirmasi penjemputan sampah, avatar tanaman kustom) serta implementasi mobile menggunakan Flutter.',
         highlights: [
@@ -670,6 +685,8 @@
         title: 'Ashen Crown',
         category: 'Game UI & GDD',
         label: 'Game UI & GDD',
+        image: 'ashen-cover.png',
+        imageClass: 'object-cover object-center',
         shortDesc: 'Proyek desain antarmuka (game UI) dan penyusunan Game Design Document (GDD) yang terstruktur.',
         fullDesc: 'Proyek desain antarmuka (game UI) dan penyusunan Game Design Document (GDD) yang terstruktur.',
         highlights: [
@@ -678,6 +695,22 @@
           'Fokus pada keterbacaan informasi pemain dan pengalaman visual yang konsisten.',
         ],
         tags: ['Game UI', 'GDD', 'Figma', 'Konsep'],
+      },
+      {
+        id: 'lumiere-earth',
+        title: 'Lumière Earth',
+        category: 'UI/UX & Web',
+        label: 'UI/UX & Web Design',
+        image: 'lumiere-cover.png',
+        shortDesc: 'Perancangan UI/UX website brand clean & refillable skincare berbasis SDG 12 dengan 7 halaman lengkap dan kalkulator dampak lingkungan.',
+        fullDesc: 'Konsep website company profile dan katalog untuk brand skincare ramah lingkungan (SDG 12) yang mengusung sistem botol kaca abadi dan refill pouch guna mengurangi limbah plastik hingga 75%.',
+        highlights: [
+         '7 halaman desain UI/UX lengkap di Figma: Home, Circular Packaging, Dampak, Produk, Belanja Refill, Kontak, dan Hitung Dampak.',
+         'Fitur interaktif kalkulator Hitung Dampak Positifmu untuk melihat estimasi pengurangan plastik.',
+         'Halaman katalog produk lengkap dengan sistem filter kategori dan keranjang refill.',
+         'Palet warna bersih, hangat, dan minimalis (putih hangat, beige, dan aksen soft pink).',
+        ],
+        tags: ['Figma', 'UI/UX', 'Web Design', 'SDG 12'],
       },
     ];
 
@@ -694,9 +727,16 @@
           (project) => `
           <article
             onclick="openModal('${project.id}')"
-            class="group cursor-pointer rounded-3xl border border-beigeline bg-white p-7 sm:p-8 flex flex-col justify-between hover:border-softpink hover:shadow-md transition-all duration-300"
+            class="group cursor-pointer rounded-3xl border border-beigeline bg-white p-5 sm:p-6 flex flex-col justify-between hover:border-softpink hover:shadow-md transition-all duration-300"
           >
             <div>
+             <div class="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-beige border border-beigeline/70 mb-5">
+              <img
+               src="${project.image}"
+               alt="${project.title}"
+               class="w-full h-full ${project.imageClass || 'object-cover object-center'} transition-transform duration-500 group-hover:scale-115"
+             />
+            </div>
               <div class="flex items-center justify-between gap-3 mb-5">
                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-pinkpale/90 text-charcoal border border-softpink/40">
                   ${project.label}
