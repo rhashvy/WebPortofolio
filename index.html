@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cammelia Araputri Fauzi — Portofolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmcream: '#FAF7F2',
+            surface: '#FFFFFF',
+            beige: '#F3ECE4',
+            beigeline: '#E5DCD3',
+            softpink: '#E8B4B8',
+            pinkdeep: '#D99B9F',
+            pinkpale: '#F9EEEF',
+            charcoal: '#2C2825',
+            muted: '#6E655F',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2C2825;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism navbar when scrolled */
+    .nav-scrolled {
+      background-color: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #E5DCD3;
+    }
+
+    /* Splash Screen Curtain Animations */
+    #splashScreen {
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    }
+    #splashScreen.curtain-up {
+      transform: translateY(-100%);
+      opacity: 0.95;
+      pointer-events: none;
+    }
+
+    @keyframes expandLine {
+      0% { transform: scaleX(0); opacity: 0; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes fadeUpSoft {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes progressFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .splash-line {
+      transform-origin: center;
+      animation: expandLine 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-fade-1 {
+      opacity: 0;
+      animation: fadeUpSoft 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+    .splash-fade-2 {
+      opacity: 0;
+      animation: fadeUpSoft 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+    }
+    .splash-fade-3 {
+      opacity: 0;
+      animation: fadeUpSoft 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+    }
+    .splash-progress {
+      animation: progressFill 2.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* Subtle scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Rounded Arch Portrait Frame */
+    .arch-frame {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+      border-bottom-left-radius: 1.5rem;
+      border-bottom-right-radius: 1.5rem;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E5DCD3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D99B9F;
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pinkpale selection:text-charcoal">
+
+  <!-- Interactive Intro Splash Screen -->
+  <div
+    id="splashScreen"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-warmcream px-6 text-center"
+    aria-label="Halaman Pembuka Portofolio"
+  >
+    <!-- Subtle decorative circle line art inside splash -->
+    <svg class="pointer-events-none absolute w-[480px] h-[480px] max-w-[90vw] text-beigeline opacity-60" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.9" />
+      <circle cx="200" cy="200" r="145" stroke="#E8B4B8" stroke-width="0.7" stroke-dasharray="4 7" />
+    </svg>
+
+    <div class="relative z-10 flex flex-col items-center max-w-md w-full">
+      <p class="splash-fade-1 text-xs uppercase tracking-[0.28em] text-pinkdeep font-medium mb-4">
+        Selamat Datang
+      </p>
+
+      <h1 class="splash-fade-1 font-serif text-5xl sm:text-6xl font-medium italic text-charcoal tracking-tight">
+        Welcome<span class="not-italic text-pinkdeep">.</span>
+      </h1>
+
+      <div class="splash-line my-6 h-px w-36 bg-beigeline"></div>
+
+      <p class="splash-fade-2 text-sm sm:text-base text-muted tracking-wide">
+        Cammelia Araputri Fauzi <span class="text-softpink mx-1.5">&bull;</span> Portfolio
+      </p>
+
+      <!-- Subtle loading bar -->
+      <div class="splash-fade-2 mt-7 w-44 h-[2px] rounded-full bg-beigeline overflow-hidden">
+        <div class="splash-progress h-full bg-pinkdeep rounded-full"></div>
+      </div>
+
+      <button
+        id="enterBtn"
+        class="splash-fade-3 mt-8 inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-beigeline bg-white text-xs sm:text-sm font-medium text-charcoal hover:border-softpink hover:bg-pinkpale/60 transition-all shadow-sm"
+      >
+        Masuk ke Portofolio
+        <svg class="w-3.5 h-3.5 text-pinkdeep" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Decorative Background Line Art -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <svg class="absolute -top-24 -right-24 w-[440px] h-[440px] text-beigeline opacity-70" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="180" stroke="currentColor" stroke-width="1" />
+      <circle cx="200" cy="200" r="135" stroke="#E8B4B8" stroke-width="0.8" stroke-dasharray="4 6" />
+    </svg>
+    <svg class="absolute top-[45%] -left-32 w-[360px] h-[360px] text-beigeline opacity-60" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="170" stroke="currentColor" stroke-width="1" />
+      <path d="M60 200 H340" stroke="currentColor" stroke-width="0.7" />
+    </svg>
+  </div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#beranda" class="font-serif text-2xl font-semibold tracking-tight text-charcoal flex items-center gap-0.5">
+        Cammelia<span class="text-pinkdeep">.</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#tentang" class="hover:text-charcoal transition-colors">Tentang</a>
+        <a href="#proyek" class="hover:text-charcoal transition-colors">Proyek</a>
+        <a href="#pengalaman" class="hover:text-charcoal transition-colors">Pengalaman</a>
+        <a href="#keahlian" class="hover:text-charcoal transition-colors">Keahlian</a>
+        <a href="#kontak" class="px-4 py-2 rounded-full border border-beigeline bg-white text-charcoal hover:border-softpink hover:bg-pinkpale/50 transition-all">
+          Kontak
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        class="md:hidden p-2 rounded-full border border-beigeline bg-white text-charcoal hover:border-softpink transition-colors"
+        aria-label="Buka menu navigasi"
+      >
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-warmcream/95 backdrop-blur-md border-b border-beigeline px-5 pb-6 pt-2">
+      <div class="flex flex-col gap-3 text-sm font-medium text-muted">
+        <a href="#tentang" class="mobile-link py-2 border-b border-beigeline/60 hover:text-charcoal">Tentang</a>
+        <a href="#proyek" class="mobile-link py-2 border-b border-beigeline/60 hover:text-charcoal">Proyek</a>
+        <a href="#pengalaman" class="mobile-link py-2 border-b border-beigeline/60 hover:text-charcoal">Pengalaman</a>
+        <a href="#keahlian" class="mobile-link py-2 border-b border-beigeline/60 hover:text-charcoal">Keahlian</a>
+        <a href="#kontak" class="mobile-link mt-2 text-center py-2.5 rounded-full bg-charcoal text-white">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Perkenalan Section with Profile Photo -->
+    <section id="beranda" class="pt-32 pb-20 sm:pt-36 sm:pb-28 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Text Column -->
+        <div class="lg:col-span-7 order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pinkpale/90 border border-softpink/50 text-xs font-medium text-charcoal mb-6">
+            <span class="w-2 h-2 rounded-full bg-pinkdeep animate-pulse"></span>
+            Terbuka untuk Kolaborasi &amp; Magang
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.14] tracking-tight text-charcoal">
+            Halo, saya <span class="italic text-pinkdeep">Cammelia</span><br class="hidden sm:block" /> Araputri Fauzi.
+          </h1>
+
+          <p class="mt-5 text-sm sm:text-base font-medium text-charcoal/90">
+            UI/UX Designer <span class="text-softpink mx-1.5">&bull;</span> Full-Stack Developer <span class="text-softpink mx-1.5">&bull;</span> Project Manager
+          </p>
+
+          <p class="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-muted">
+            Mahasiswi Teknik Informatika di Universitas Paramadina yang fokus merancang antarmuka digital bersih, minimalis, dan fungsional serta mengelola proyek dengan alur kerja yang terstruktur.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="#proyek"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-charcoal text-white text-sm font-medium hover:bg-charcoal/90 transition-all shadow-sm hover:shadow-md"
+            >
+              Lihat Proyek
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a
+              href="#kontak"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-beigeline bg-white text-charcoal text-sm font-medium hover:border-softpink hover:bg-pinkpale/40 transition-all"
+            >
+              Hubungi Saya
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait Photo Column (Rounded Arch Frame) -->
+        <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[290px] sm:max-w-[330px]">
+            <!-- Offset soft pink accent arch behind portrait -->
+            <div
+              class="arch-frame absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 w-full h-full bg-pinkpale border border-softpink/60 -z-10"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Thin decorative top-left offset border line -->
+            <div
+              class="arch-frame absolute -top-3 -left-3 w-full h-full border border-beigeline -z-20 pointer-events-none"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Main Portrait Container -->
+            <div class="arch-frame overflow-hidden bg-beige border border-beigeline shadow-md aspect-[3/4] relative">
+              <img
+              src="foto.jpg"
+              alt="Foto profil Cammelia Araputri Fauzi"
+              class="w-full h-full object-cover scale-100 transition-transform duration-700 hover:scale-[1.03]"
+              style="object-position: 50% 90%;"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/F3ECE4/6E655F?text=Cammelia+Fauzi';"
+              />
+            </div>
+
+            <!-- Floating minimalist badge -->
+            <div class="absolute -bottom-5 -left-4 sm:-left-6 bg-white/95 backdrop-blur-sm border border-beigeline rounded-2xl px-4 py-2.5 shadow-sm flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-pinkpale border border-softpink/40 flex items-center justify-center text-pinkdeep text-xs font-serif font-semibold">
+                CA
+              </span>
+              <div class="leading-tight">
+                <p class="text-[11px] font-semibold text-charcoal">Jakarta</p>
+                <p class="text-[10px] text-muted">Universitas Paramadina.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Saya Section -->
+    <section id="tentang" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-beigeline/70 bg-beige/40">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pinkdeep mb-3">Tentang Saya</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal leading-snug">
+              Desain yang tenang, rapi, dan bermakna.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5 text-sm sm:text-base leading-relaxed text-muted">
+            <p>
+              Saya adalah mahasiswi <strong class="font-medium text-charcoal">Teknik Informatika di Universitas Paramadina</strong> yang memiliki ketertarikan besar pada desain antarmuka bersih dan minimalis serta pengembangan aplikasi yang berorientasi pada pengalaman pengguna.
+            </p>
+            <p>
+              Dalam setiap proyek, saya senang menggabungkan kepekaan visual mulai dari perancangan UI/UX di Figma hingga implementasi mobile dan web dengan kemampuan koordinasi tim yang saya asah melalui pengalaman di bidang <strong class="font-medium text-charcoal">Project Management</strong> dan <strong class="font-medium text-charcoal">Public Relation &amp; Media</strong>.
+            </p>
+
+            <!-- Compact Stats -->
+            <div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-beigeline bg-white p-5">
+                <p class="font-serif text-3xl font-medium text-charcoal">2</p>
+                <p class="text-xs text-muted mt-1">Proyek Pilihan Utama</p>
+              </div>
+              <div class="rounded-2xl border border-beigeline bg-white p-5">
+                <p class="font-serif text-3xl font-medium text-charcoal">2 Thn</p>
+                <p class="text-xs text-muted mt-1">Pengalaman PR &amp; Media</p>
+              </div>
+              <div class="rounded-2xl border border-beigeline bg-white p-5">
+                <p class="font-serif text-xl sm:text-2xl font-medium text-charcoal leading-tight">PM<br class="hidden sm:block" /> Coordinator</p>
+                <p class="text-xs text-muted mt-1">Paramadina Choir</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek Pilihan Section (Only WASTELY & Ashen Crown) -->
+    <section id="proyek" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-beigeline/70">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pinkdeep mb-3">Proyek Pilihan</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal">Karya yang Saya Bangun</h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div id="filterBar" class="flex flex-wrap gap-2">
+            <button data-filter="Semua" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border transition-all bg-charcoal text-white border-charcoal">
+              Semua
+            </button>
+            <button data-filter="UI/UX & Mobile" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border transition-all bg-white text-muted border-beigeline hover:border-softpink hover:text-charcoal">
+              UI/UX &amp; Mobile
+            </button>
+            <button data-filter="Game UI & GDD" class="filter-btn px-4 py-2 rounded-full text-xs font-medium border transition-all bg-white text-muted border-beigeline hover:border-softpink hover:text-charcoal">
+              Game UI &amp; GDD
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengalaman Timeline -->
+    <section id="pengalaman" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-beigeline/70 bg-beige/40">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pinkdeep mb-3">Linimasa Pengalaman</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal">Kepemimpinan &amp; Organisasi</h2>
+        </div>
+
+        <div class="relative border-l border-beigeline ml-3 sm:ml-4 space-y-10 pl-7 sm:pl-10">
+          <!-- Item 1 -->
+          <div class="relative">
+            <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-pinkdeep border-4 border-beige"></span>
+            <div class="rounded-2xl border border-beigeline bg-white p-6 sm:p-7 hover:border-softpink transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <h3 class="font-serif text-xl font-medium text-charcoal">Koordinator Project Manager — Paramadina Choir</h3>
+                <span class="inline-flex self-start px-3 py-1 rounded-full text-xs font-medium bg-pinkpale text-charcoal border border-softpink/40">
+                  Desember 2025 – Sekarang &middot; Jakarta
+                </span>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">
+                Memimpin perencanaan proyek secara menyeluruh, delegasi tugas, penyusunan dokumentasi kerja, serta pelacakan lini masa lintas tim untuk memastikan setiap program dan kegiatan berjalan tepat waktu serta terkoordinasi dengan baik.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="relative">
+            <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-softpink border-4 border-beige"></span>
+            <div class="rounded-2xl border border-beigeline bg-white p-6 sm:p-7 hover:border-softpink transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <h3 class="font-serif text-xl font-medium text-charcoal">Public Relation &amp; Media</h3>
+                <span class="inline-flex self-start px-3 py-1 rounded-full text-xs font-medium bg-beige text-charcoal border border-beigeline">
+                  2 Tahun Pengalaman
+                </span>
+              </div>
+              <p class="text-sm text-muted leading-relaxed">
+                Mengelola komunikasi eksternal, membangun relasi publik yang positif, serta mengoordinasikan publikasi dan penyampaian informasi media secara konsisten dan menarik.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian Section -->
+    <section id="keahlian" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-beigeline/70">
+      <div class="max-w-6xl mx-auto reveal">
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pinkdeep mb-3">Keahlian</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal">Perangkat &amp; Kemampuan</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Design & UI/UX -->
+          <div class="rounded-2xl border border-beigeline bg-white p-7 hover:border-softpink transition-all">
+            <div class="w-11 h-11 rounded-xl bg-pinkpale border border-softpink/40 flex items-center justify-center text-pinkdeep mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-charcoal mb-4">Design &amp; UI/UX</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">Figma</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">Prototyping</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">Design System</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">Game UI</span>
+            </div>
+          </div>
+
+          <!-- Development -->
+          <div class="rounded-2xl border border-beigeline bg-white p-7 hover:border-softpink transition-all">
+            <div class="w-11 h-11 rounded-xl bg-beige border border-beigeline flex items-center justify-center text-charcoal mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-charcoal mb-4">Development</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">Flutter</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">Next.js</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">Node.js</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">MongoDB</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">HTML / CSS / JS</span>
+            </div>
+          </div>
+
+          <!-- Tools & Management -->
+          <div class="rounded-2xl border border-beigeline bg-white p-7 hover:border-softpink transition-all">
+            <div class="w-11 h-11 rounded-xl bg-pinkpale/60 border border-softpink/30 flex items-center justify-center text-charcoal mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-charcoal mb-4">Tools &amp; Management</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">Project Management</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">Public Relations</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">GDD Documentation</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">Git / GitHub</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-warmcream border border-beigeline text-charcoal">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="kontak" class="py-20 sm:py-24 px-5 sm:px-8 border-t border-beigeline/70 bg-beige/40">
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="rounded-3xl border border-beigeline bg-white p-8 sm:p-12 text-center shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-pinkdeep mb-3">Kontak</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal">Mari Berkolaborasi</h2>
+          <p class="mt-4 max-w-xl mx-auto text-sm sm:text-base text-muted leading-relaxed">
+            Punya ide proyek menarik, tawaran magang, atau ingin berdiskusi seputar UI/UX dan pengembangan aplikasi? Saya sangat terbuka untuk terhubung dengan Anda.
+          </p>
+
+          <div class="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+            <!-- Email Copy Card -->
+            <div class="rounded-2xl border border-beigeline bg-warmcream p-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs text-muted mb-1">Email</p>
+                <a href="mailto:cammeliaara@gmail.com" class="text-sm font-medium text-charcoal hover:text-pinkdeep transition-colors truncate block">
+                  cammeliaara@gmail.com
+                </a>
+              </div>
+              <button
+                id="copyEmailBtn"
+                class="shrink-0 px-3.5 py-2 rounded-full border border-beigeline bg-white text-xs font-medium text-charcoal hover:border-softpink hover:bg-pinkpale/50 transition-all"
+                aria-label="Salin alamat email"
+              >
+                Salin
+              </button>
+            </div>
+
+            <!-- Location Card -->
+            <div class="rounded-2xl border border-beigeline bg-warmcream p-5">
+              <p class="text-xs text-muted mb-1">Lokasi</p>
+              <p class="text-sm font-medium text-charcoal"> Depok, Indonesia</p>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="mt-7 flex flex-wrap justify-center gap-3">
+            <a
+              href="www.linkedin.com/in/cammelia-araputri-fauzi-01b098376"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-beigeline bg-white text-sm font-medium text-charcoal hover:border-softpink hover:bg-pinkpale/40 transition-all"
+            >
+              <svg class="w-4 h-4 text-charcoal" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/rhashvy?tab=packages"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-beigeline bg-white text-sm font-medium text-charcoal hover:border-softpink hover:bg-pinkpale/40 transition-all"
+            >
+              <svg class="w-4 h-4 text-charcoal" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-beigeline bg-warmcream py-8 px-5 sm:px-8 text-center">
+    <p class="text-xs sm:text-sm text-muted">
+      &copy; 2026 Cammelia Araputri Fauzi. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-charcoal/40 backdrop-blur-sm opacity-0"></div>
+    <div
+      id="modalPanel"
+      class="modal-panel relative w-full max-w-xl rounded-3xl border border-beigeline bg-warmcream p-7 sm:p-9 shadow-xl opacity-0 scale-95 max-h-[90vh] overflow-y-auto"
+    >
+      <button
+        id="closeModalBtn"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full border border-beigeline bg-white flex items-center justify-center text-muted hover:text-charcoal hover:border-softpink transition-colors"
+        aria-label="Tutup detail proyek"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span id="modalCategory" class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-pinkpale text-charcoal border border-softpink/40 mb-4"></span>
+      <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-medium text-charcoal pr-8"></h3>
+      <p id="modalDesc" class="mt-4 text-sm sm:text-base text-muted leading-relaxed"></p>
+
+      <div class="my-6 h-px bg-beigeline"></div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-charcoal mb-3">Sorotan &amp; Fitur Utama</p>
+        <ul id="modalHighlights" class="space-y-2 text-sm text-muted list-disc list-inside"></ul>
+      </div>
+
+      <div class="mt-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-charcoal mb-3">Teknologi &amp; Alat</p>
+        <div id="modalTags" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300"
+  >
+    <div class="px-5 py-2.5 rounded-full bg-charcoal text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
+      <svg class="w-4 h-4 text-softpink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastText">Email berhasil disalin!</span>
+    </div>
+  </div>
+
+  <script>
+    // Splash Screen Curtain Logic
+    const splashScreen = document.getElementById('splashScreen');
+    const enterBtn = document.getElementById('enterBtn');
+    let splashDismissed = false;
+
+    function dismissSplash() {
+      if (splashDismissed) return;
+      splashDismissed = true;
+      splashScreen.classList.add('curtain-up');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        splashScreen.style.display = 'none';
+      }, 950);
+    }
+
+    // Lock scroll briefly while splash is visible
+    document.body.style.overflow = 'hidden';
+
+    // Auto dismiss after 2.4s
+    const autoSplashTimer = setTimeout(dismissSplash, 2400);
+
+    // Manual dismiss on button click
+    enterBtn.addEventListener('click', () => {
+      clearTimeout(autoSplashTimer);
+      dismissSplash();
+    });
+
+    // Project Data (ONLY WASTELY & Ashen Crown)
+    const projects = [
+      {
+        id: 'wastely',
+        title: 'WASTELY',
+        category: 'UI/UX & Mobile',
+        label: 'UI/UX & Mobile App',
+        shortDesc: 'Aplikasi smart trash bin berbasis IoT dengan desain antarmuka lengkap di Figma dan implementasi mobile menggunakan Flutter.',
+        fullDesc: 'Aplikasi smart trash bin berbasis IoT. Desain UI/UX lengkap di Figma (390×844 px, light/dark mode, real-time bin monitoring, alur konfirmasi penjemputan sampah, avatar tanaman kustom) serta implementasi mobile menggunakan Flutter.',
+        highlights: [
+          'Desain UI/UX lengkap di Figma (rasio mobile 390×844 px).',
+          'Dukungan penuh tema Light Mode dan Dark Mode yang harmonis.',
+          'Fitur real-time bin monitoring untuk memantau kapasitas tempat sampah.',
+          'Alur konfirmasi penjemputan sampah yang jelas dan mudah digunakan.',
+          'Avatar tanaman kustom sebagai elemen personalisasi pengguna.',
+          'Implementasi aplikasi mobile menggunakan Flutter.',
+        ],
+        tags: ['Figma', 'Flutter', 'IoT', 'UI/UX'],
+      },
+      {
+        id: 'ashen-crown',
+        title: 'Ashen Crown',
+        category: 'Game UI & GDD',
+        label: 'Game UI & GDD',
+        shortDesc: 'Proyek desain antarmuka (game UI) dan penyusunan Game Design Document (GDD) yang terstruktur.',
+        fullDesc: 'Proyek desain antarmuka (game UI) dan penyusunan Game Design Document (GDD) yang terstruktur.',
+        highlights: [
+          'Perancangan antarmuka game (menu, HUD, dan elemen navigasi) yang selaras dengan nuansa permainan.',
+          'Penyusunan struktur Game Design Document (GDD) secara rapi dan menyeluruh.',
+          'Fokus pada keterbacaan informasi pemain dan pengalaman visual yang konsisten.',
+        ],
+        tags: ['Game UI', 'GDD', 'Figma', 'Konsep'],
+      },
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProjects(filter = 'Semua') {
+      const filtered = filter === 'Semua'
+        ? projects
+        : projects.filter((p) => p.category === filter);
+
+      projectsGrid.innerHTML = filtered
+        .map(
+          (project) => `
+          <article
+            onclick="openModal('${project.id}')"
+            class="group cursor-pointer rounded-3xl border border-beigeline bg-white p-7 sm:p-8 flex flex-col justify-between hover:border-softpink hover:shadow-md transition-all duration-300"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-pinkpale/90 text-charcoal border border-softpink/40">
+                  ${project.label}
+                </span>
+                <span class="w-9 h-9 rounded-full border border-beigeline flex items-center justify-center text-muted group-hover:bg-charcoal group-hover:text-white group-hover:border-charcoal transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium text-charcoal group-hover:text-pinkdeep transition-colors">
+                ${project.title}
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+                ${project.shortDesc}
+              </p>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-beigeline/70 flex items-center justify-between gap-3 flex-wrap">
+              <div class="flex flex-wrap gap-2">
+                ${project.tags
+                  .map(
+                    (tag) => `
+                    <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-warmcream border border-beigeline text-muted">
+                      ${tag}
+                    </span>`
+                  )
+                  .join('')}
+              </div>
+              <span class="text-xs font-medium text-pinkdeep group-hover:underline">Lihat detail &rarr;</span>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // Filter click handlers
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-charcoal', 'text-white', 'border-charcoal');
+          b.classList.add('bg-white', 'text-muted', 'border-beigeline');
+        });
+        btn.classList.add('bg-charcoal', 'text-white', 'border-charcoal');
+        btn.classList.remove('bg-white', 'text-muted', 'border-beigeline');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Initial render
+    renderProjects();
+
+    // Modal logic
+    const modal = document.getElementById('projectModal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalPanel = document.getElementById('modalPanel');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    window.openModal = function (id) {
+      const project = projects.find((p) => p.id === id);
+      if (!project) return;
+
+      document.getElementById('modalCategory').textContent = project.label;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalDesc').textContent = project.fullDesc;
+      document.getElementById('modalHighlights').innerHTML = project.highlights
+        .map((h) => `<li>${h}</li>`)
+        .join('');
+      document.getElementById('modalTags').innerHTML = project.tags
+        .map(
+          (t) =>
+            `<span class="px-3 py-1 rounded-full text-xs font-medium bg-beige border border-beigeline text-charcoal">${t}</span>`
+        )
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        modalBackdrop.classList.remove('opacity-0');
+        modalPanel.classList.remove('opacity-0', 'scale-95');
+        modalPanel.classList.add('opacity-100', 'scale-100');
+      });
+    };
+
+    function closeModal() {
+      modalBackdrop.classList.add('opacity-0');
+      modalPanel.classList.remove('opacity-100', 'scale-100');
+      modalPanel.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 250);
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // Navbar scroll glassmorphism
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Copy email with toast feedback
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(message) {
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = 'cammeliaara@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email cammeliaara@gmail.com berhasil disalin!');
+      } catch (err) {
+        showToast('Gagal menyalin email, silakan salin manual.');
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Scroll reveal observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
